@@ -1,6 +1,7 @@
 package spentenergy
 
 import (
+	"fmt"
 	"time"
 )
 
@@ -13,17 +14,49 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	textOfError := "Ошибка: Вводные данные некорректны"
+	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
+		return 0, fmt.Errorf("%s", textOfError)
+	}
+
+	meanSpeed := MeanSpeed(steps, height, duration)
+
+	durationInMin := duration.Minutes()
+
+	caloriesBurned := ((weight * meanSpeed * durationInMin) / float64(minInH)) * walkingCaloriesCoefficient
+
+	return caloriesBurned, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	textOfError := "Ошибка: Вводные данные некорректны"
+	if steps <= 0 || weight <= 0 || height <= 0 || duration <= 0 {
+		return 0, fmt.Errorf("%s", textOfError)
+	}
+
+	meanSpeed := MeanSpeed(steps, height, duration)
+
+	durationInMin := duration.Minutes()
+
+	caloriesBurned := (weight * meanSpeed * durationInMin) / float64(minInH)
+
+	return caloriesBurned, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
+	if steps <= 0 || height <= 0 || duration <= 0 {
+		return 0
+	}
+	distance := Distance(steps, height)
+	meanSpeed := distance / duration.Hours()
+
+	return meanSpeed
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
+	lenOfStep := height * stepLengthCoefficient
+	lenOfDistance := float64(steps) * lenOfStep
+	distanceInKm := lenOfDistance / mInKm
+
+	return distanceInKm
 }
